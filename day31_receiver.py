@@ -20,6 +20,8 @@ class Receiver:
     means the local transaction committed, including for an identical duplicate.
     None means rejection or uncertainty; it must never authorize an outbox ack.
     """
+    _busy_timeout_seconds = 0.2
+
     @staticmethod
     def provision(path):
         with open(path, 'xb'):
@@ -34,14 +36,17 @@ class Receiver:
         self.recipient = recipient
         self.task = task
 
+    def _begin_write(self, db):
+        db.execute('BEGIN IMMEDIATE')
+
     @contextmanager
     def _transaction(self):
         uri = Path(self.path).resolve().as_uri() + '?mode=rw'
-        with closing(sqlite3.connect(uri, uri=True, timeout=0.2)) as db:
+        with closing(sqlite3.connect(uri, uri=True, timeout=self._busy_timeout_seconds)) as db:
             db.execute('PRAGMA foreign_keys=ON')
             db.execute('PRAGMA journal_mode=DELETE')
             db.execute('PRAGMA synchronous=FULL')
-            db.execute('BEGIN IMMEDIATE')
+            self._begin_write(db)
             try:
                 if (db.execute('PRAGMA user_version').fetchone() != (31,)
                         or any(db.execute('SELECT sql FROM sqlite_master WHERE name=?', (name,)).fetchone()

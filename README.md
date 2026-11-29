@@ -525,3 +525,10 @@ receiver writer contention. [Architecture, results and reproduction](DAY39.md).
 Measure the SQLite outbox and receiver with synthetic queues, concurrent
 workers, and controlled retry, recovery, and lock scenarios. Run the benchmark
 with `python -S day40_benchmark.py`. [Method and measurements](DAY40.md).
+
+## Day 41 — SQLite contention analysis and performance regression testing (offline)
+
+Run `python -S day40_benchmark.py --contention` to measure receiver transactions
+and write-lock acquisition separately with one, two, or four workers. The
+benchmark can compare two matched JSON reports without a CI timing cutoff.
+[Method, measurements, and reproduction commands](DAY41.md).
