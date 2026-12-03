@@ -532,3 +532,9 @@ Run `python -S day40_benchmark.py --contention` to measure receiver transactions
 and write-lock acquisition separately with one, two, or four workers. The
 benchmark can compare two matched JSON reports without a CI timing cutoff.
 [Method, measurements, and reproduction commands](DAY41.md).
+
+## Day 42 — SQLite write contention mitigation (offline)
+
+Run `python -S day42_benchmark.py` to compare direct and serialized receiver
+calls on matched queues. Latency includes time waiting for another worker.
+[Results and reproduction commands](DAY42.md).

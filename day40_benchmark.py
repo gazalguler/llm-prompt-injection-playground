@@ -253,7 +253,8 @@ def hold_writer(target):
             lock.rollback()
 
 
-def run_contention_batch(size, workers, competing_writer, timeout_ms, *, temp_root=None):
+def run_contention_batch(size, workers, competing_writer, timeout_ms, *, temp_root=None,
+                         measure_attempt=None):
     state, keys = synthetic_inputs(size)
     with TemporaryDirectory(prefix='day41-', dir=temp_root) as directory:
         sender = Path(directory) / 'sender.sqlite'
@@ -268,7 +269,8 @@ def run_contention_batch(size, workers, competing_writer, timeout_ms, *, temp_ro
 
         def work(index):
             receiver = TimedReceiver(target, timeout_ms)
-            return [receiver.measure(claim, competing_writer) for claim in claims[index::workers]]
+            measure = measure_attempt or TimedReceiver.measure
+            return [measure(receiver, claim, competing_writer) for claim in claims[index::workers]]
 
         with hold_writer(target) if competing_writer else nullcontext():
             samples, elapsed = run_workers(workers, work)
