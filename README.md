@@ -538,3 +538,9 @@ benchmark can compare two matched JSON reports without a CI timing cutoff.
 Run `python -S day42_benchmark.py` to compare direct and serialized receiver
 calls on matched queues. Latency includes time waiting for another worker.
 [Results and reproduction commands](DAY42.md).
+
+## Day 43 — Benchmark reproducibility and statistical confidence (offline)
+
+Sixteen paired runs per workload revisit the Day 42 receiver trade-off at 48
+claims. The saved run summaries can be reanalyzed without timing SQLite.
+[Measurements, paired intervals and reproduction commands](DAY43.md).
