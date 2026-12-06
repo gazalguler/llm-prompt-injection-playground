@@ -28,7 +28,8 @@ def schedule(seed):
             yield pair + 1, workers, first[workers][pair]
 
 
-def measure(seed):
+def measure(seed, *, include_mean=False):
+    metrics = (*METRICS, 'mean_ms') if include_mean else METRICS
     for workers in WORKERS:
         for serialized in (False, True):
             admission_batch(workers, workers, serialized)
@@ -41,7 +42,7 @@ def measure(seed):
             if len(samples) != CLAIMS:
                 raise RuntimeError('incomplete measured batch')
             stats = summarize(samples, elapsed)
-            row[mode] = {key: stats[key] for key in METRICS}
+            row[mode] = {key: stats[key] for key in metrics}
         pairs.append(row)
     return {'environment': environment(), 'claims_per_run': CLAIMS, 'journal_mode': 'delete',
             'busy_timeout_ms': 200, 'schedule_seed': seed, 'pairs': pairs}
@@ -79,10 +80,11 @@ if __name__ == '__main__':
     parser.add_argument('--replay', type=Path, help='analyze previously measured pairs')
     parser.add_argument('--schedule-seed', type=int, default=4301)
     parser.add_argument('--bootstrap-seed', type=int, default=4302)
+    parser.add_argument('--include-mean', action='store_true', help='also save each measured run mean')
     args = parser.parse_args()
     if args.replay:
         print(json.dumps(analyze(json.loads(args.replay.read_text())), indent=2))
     else:
-        report = measure(args.schedule_seed)
+        report = measure(args.schedule_seed, include_mean=args.include_mean)
         report['bootstrap_seed'] = args.bootstrap_seed
         print(json.dumps(report, indent=2))

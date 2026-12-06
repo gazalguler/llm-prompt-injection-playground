@@ -1,0 +1,499 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "sqlite": "3.54.1",
+    "os": "Darwin",
+    "os_version": "27.2.1",
+    "architecture": "arm64",
+    "timing": "time.perf_counter_ns",
+    "warmup": "One discarded fresh batch per case, one operation per worker",
+    "percentile": "Nearest rank, ceil(0.95 * n) in ascending order, one-based"
+  },
+  "claims_per_run": 48,
+  "journal_mode": "delete",
+  "busy_timeout_ms": 200,
+  "schedule_seed": 4301,
+  "pairs": [
+    {
+      "pair": 1,
+      "workers": 4,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.31525,
+        "p95_ms": 4.108542,
+        "mean_ms": 1.1282873125
+      },
+      "serialized": {
+        "median_ms": 1.5993125,
+        "p95_ms": 2.147542,
+        "mean_ms": 1.2310095625
+      }
+    },
+    {
+      "pair": 1,
+      "workers": 2,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.311271,
+        "p95_ms": 1.646666,
+        "mean_ms": 0.5865111875
+      },
+      "serialized": {
+        "median_ms": 0.3444995,
+        "p95_ms": 1.542125,
+        "mean_ms": 0.6441961875
+      }
+    },
+    {
+      "pair": 2,
+      "workers": 4,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 1.5287085,
+        "p95_ms": 2.199042,
+        "mean_ms": 1.1769148958333333
+      },
+      "direct": {
+        "median_ms": 0.293521,
+        "p95_ms": 4.33525,
+        "mean_ms": 1.0748229375
+      }
+    },
+    {
+      "pair": 2,
+      "workers": 2,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.2969375,
+        "p95_ms": 0.423,
+        "mean_ms": 0.5259575208333334
+      },
+      "serialized": {
+        "median_ms": 0.3247085,
+        "p95_ms": 1.590333,
+        "mean_ms": 0.6427570416666666
+      }
+    },
+    {
+      "pair": 3,
+      "workers": 2,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 0.307917,
+        "p95_ms": 1.558,
+        "mean_ms": 0.5853776458333334
+      },
+      "direct": {
+        "median_ms": 0.297875,
+        "p95_ms": 0.413667,
+        "mean_ms": 0.5464418541666666
+      }
+    },
+    {
+      "pair": 3,
+      "workers": 4,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.3310415,
+        "p95_ms": 10.732166,
+        "mean_ms": 1.9298810833333333
+      },
+      "serialized": {
+        "median_ms": 0.671438,
+        "p95_ms": 2.289667,
+        "mean_ms": 1.2010615833333333
+      }
+    },
+    {
+      "pair": 4,
+      "workers": 4,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 1.5041665,
+        "p95_ms": 2.2065,
+        "mean_ms": 1.253362875
+      },
+      "direct": {
+        "median_ms": 0.315625,
+        "p95_ms": 4.494542,
+        "mean_ms": 1.172416625
+      }
+    },
+    {
+      "pair": 4,
+      "workers": 2,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.3094375,
+        "p95_ms": 0.486083,
+        "mean_ms": 0.5841918541666666
+      },
+      "serialized": {
+        "median_ms": 0.335417,
+        "p95_ms": 1.562916,
+        "mean_ms": 0.631447875
+      }
+    },
+    {
+      "pair": 5,
+      "workers": 4,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 1.107542,
+        "p95_ms": 2.262875,
+        "mean_ms": 1.2102682291666667
+      },
+      "direct": {
+        "median_ms": 0.334021,
+        "p95_ms": 10.759709,
+        "mean_ms": 1.9393176041666667
+      }
+    },
+    {
+      "pair": 5,
+      "workers": 2,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 0.329479,
+        "p95_ms": 1.585459,
+        "mean_ms": 0.6338072916666666
+      },
+      "direct": {
+        "median_ms": 0.30275,
+        "p95_ms": 4.110709,
+        "mean_ms": 0.5495746875
+      }
+    },
+    {
+      "pair": 6,
+      "workers": 2,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.303937,
+        "p95_ms": 0.397292,
+        "mean_ms": 0.5223602708333334
+      },
+      "serialized": {
+        "median_ms": 0.3144795,
+        "p95_ms": 3.399458,
+        "mean_ms": 0.9862716666666667
+      }
+    },
+    {
+      "pair": 6,
+      "workers": 4,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.306625,
+        "p95_ms": 4.377209,
+        "mean_ms": 1.19171275
+      },
+      "serialized": {
+        "median_ms": 1.3663955,
+        "p95_ms": 2.237292,
+        "mean_ms": 1.1482751458333333
+      }
+    },
+    {
+      "pair": 7,
+      "workers": 4,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 0.6587705,
+        "p95_ms": 2.198333,
+        "mean_ms": 1.1659296041666667
+      },
+      "direct": {
+        "median_ms": 0.315583,
+        "p95_ms": 10.601416,
+        "mean_ms": 1.907655375
+      }
+    },
+    {
+      "pair": 7,
+      "workers": 2,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 0.3093125,
+        "p95_ms": 1.565083,
+        "mean_ms": 0.5759236041666667
+      },
+      "direct": {
+        "median_ms": 0.298458,
+        "p95_ms": 0.323542,
+        "mean_ms": 0.5128402291666667
+      }
+    },
+    {
+      "pair": 8,
+      "workers": 4,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.3027085,
+        "p95_ms": 4.357792,
+        "mean_ms": 1.1887569791666668
+      },
+      "serialized": {
+        "median_ms": 0.6562915,
+        "p95_ms": 2.174916,
+        "mean_ms": 1.1611068125
+      }
+    },
+    {
+      "pair": 8,
+      "workers": 2,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 0.305,
+        "p95_ms": 1.549917,
+        "mean_ms": 0.5754479791666667
+      },
+      "direct": {
+        "median_ms": 0.293,
+        "p95_ms": 1.65375,
+        "mean_ms": 0.4871910625
+      }
+    },
+    {
+      "pair": 9,
+      "workers": 4,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.313604,
+        "p95_ms": 4.402125,
+        "mean_ms": 1.1187873958333332
+      },
+      "serialized": {
+        "median_ms": 0.649333,
+        "p95_ms": 2.108875,
+        "mean_ms": 1.1367768958333333
+      }
+    },
+    {
+      "pair": 9,
+      "workers": 2,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 0.30925,
+        "p95_ms": 1.559708,
+        "mean_ms": 0.5892760416666666
+      },
+      "direct": {
+        "median_ms": 0.297833,
+        "p95_ms": 0.474,
+        "mean_ms": 0.6036649166666667
+      }
+    },
+    {
+      "pair": 10,
+      "workers": 4,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 1.4383745,
+        "p95_ms": 2.330042,
+        "mean_ms": 1.1602977916666668
+      },
+      "direct": {
+        "median_ms": 0.301396,
+        "p95_ms": 4.470875,
+        "mean_ms": 1.0928247083333333
+      }
+    },
+    {
+      "pair": 10,
+      "workers": 2,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.300021,
+        "p95_ms": 0.455708,
+        "mean_ms": 0.5335113125
+      },
+      "serialized": {
+        "median_ms": 0.310875,
+        "p95_ms": 1.5455,
+        "mean_ms": 0.6190858333333333
+      }
+    },
+    {
+      "pair": 11,
+      "workers": 2,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 0.315021,
+        "p95_ms": 1.558958,
+        "mean_ms": 0.6237708125
+      },
+      "direct": {
+        "median_ms": 0.295667,
+        "p95_ms": 4.126916,
+        "mean_ms": 0.5646318958333334
+      }
+    },
+    {
+      "pair": 11,
+      "workers": 4,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 0.6508125,
+        "p95_ms": 2.2355,
+        "mean_ms": 1.1790598333333333
+      },
+      "direct": {
+        "median_ms": 0.3089995,
+        "p95_ms": 4.333042,
+        "mean_ms": 1.0936423958333332
+      }
+    },
+    {
+      "pair": 12,
+      "workers": 4,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.3071875,
+        "p95_ms": 4.360833,
+        "mean_ms": 1.0986207083333333
+      },
+      "serialized": {
+        "median_ms": 0.647229,
+        "p95_ms": 2.181625,
+        "mean_ms": 1.17062425
+      }
+    },
+    {
+      "pair": 12,
+      "workers": 2,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 0.332458,
+        "p95_ms": 1.603958,
+        "mean_ms": 0.6600007916666666
+      },
+      "direct": {
+        "median_ms": 0.3147915,
+        "p95_ms": 0.49175,
+        "mean_ms": 0.5345651041666666
+      }
+    },
+    {
+      "pair": 13,
+      "workers": 2,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.303,
+        "p95_ms": 4.089,
+        "mean_ms": 0.5439653125
+      },
+      "serialized": {
+        "median_ms": 0.324771,
+        "p95_ms": 1.583792,
+        "mean_ms": 0.64512675
+      }
+    },
+    {
+      "pair": 13,
+      "workers": 4,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.348979,
+        "p95_ms": 10.626875,
+        "mean_ms": 1.9408836666666667
+      },
+      "serialized": {
+        "median_ms": 1.4284585,
+        "p95_ms": 2.143,
+        "mean_ms": 1.135410625
+      }
+    },
+    {
+      "pair": 14,
+      "workers": 2,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 0.3668955,
+        "p95_ms": 1.584792,
+        "mean_ms": 0.66602175
+      },
+      "direct": {
+        "median_ms": 0.3056245,
+        "p95_ms": 0.446709,
+        "mean_ms": 0.5406579375
+      }
+    },
+    {
+      "pair": 14,
+      "workers": 4,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 0.774479,
+        "p95_ms": 2.199042,
+        "mean_ms": 1.1578880625
+      },
+      "direct": {
+        "median_ms": 0.344021,
+        "p95_ms": 4.502166,
+        "mean_ms": 1.191105
+      }
+    },
+    {
+      "pair": 15,
+      "workers": 4,
+      "first": "serialized",
+      "serialized": {
+        "median_ms": 1.503083,
+        "p95_ms": 2.367125,
+        "mean_ms": 1.3358584583333333
+      },
+      "direct": {
+        "median_ms": 0.307667,
+        "p95_ms": 4.342208,
+        "mean_ms": 1.0923602916666668
+      }
+    },
+    {
+      "pair": 15,
+      "workers": 2,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.2978545,
+        "p95_ms": 0.379209,
+        "mean_ms": 0.5196546458333333
+      },
+      "serialized": {
+        "median_ms": 0.334813,
+        "p95_ms": 1.602334,
+        "mean_ms": 0.6494123125
+      }
+    },
+    {
+      "pair": 16,
+      "workers": 4,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.304708,
+        "p95_ms": 4.402042,
+        "mean_ms": 1.0920833958333334
+      },
+      "serialized": {
+        "median_ms": 1.5151035,
+        "p95_ms": 2.254083,
+        "mean_ms": 1.2376813333333332
+      }
+    },
+    {
+      "pair": 16,
+      "workers": 2,
+      "first": "direct",
+      "direct": {
+        "median_ms": 0.328708,
+        "p95_ms": 0.4675,
+        "mean_ms": 0.5544322708333334
+      },
+      "serialized": {
+        "median_ms": 0.3173545,
+        "p95_ms": 1.599417,
+        "mean_ms": 0.6351614375
+      }
+    }
+  ],
+  "bootstrap_seed": 4302
+}

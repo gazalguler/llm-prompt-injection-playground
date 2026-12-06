@@ -544,3 +544,9 @@ calls on matched queues. Latency includes time waiting for another worker.
 Sixteen paired runs per workload revisit the Day 42 receiver trade-off at 48
 claims. The saved run summaries can be reanalyzed without timing SQLite.
 [Measurements, paired intervals and reproduction commands](DAY43.md).
+
+## Day 44 — Historical benchmark comparison (offline)
+
+Compare two saved SQLite admission sessions with
+`python -S day44_compare.py day43_pairs.json day44_pairs.json`.
+[Session differences, paired intervals, and reproduction instructions](DAY44.md).
