@@ -550,3 +550,10 @@ claims. The saved run summaries can be reanalyzed without timing SQLite.
 Compare two saved SQLite admission sessions with
 `python -S day44_compare.py day43_pairs.json day44_pairs.json`.
 [Session differences, paired intervals, and reproduction instructions](DAY44.md).
+
+## Day 45 — Benchmark data quality and reproducible performance reporting
+
+Validate a saved SQLite admission session with
+`python -B -S day45_validate.py day44_pairs.json`. New captures can record
+observed sample counts for each admission mode with `--versioned`.
+[Record format, historical coverage and verification results](DAY45.md).

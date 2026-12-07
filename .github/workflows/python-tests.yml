@@ -26,6 +26,11 @@ jobs:
       - name: Verify saved offline metrics and dashboard
         run: python -S day13_metrics.py --check
 
+      - name: Validate saved benchmark records
+        run: |
+          python -S day45_validate.py day43_pairs.json
+          python -S day45_validate.py day44_pairs.json
+
       - name: Verify recovery replays
         run: |
           python -S day16_analysis.py --check

@@ -1,6 +1,7 @@
 """Paired run-level comparison of the Day 42 SQLite receiver schedules."""
 import argparse
 import json
+from math import isfinite
 from pathlib import Path
 import random
 from statistics import median
@@ -9,6 +10,7 @@ from day40_benchmark import environment, summarize
 from day42_benchmark import admission_batch
 
 
+PROTOCOL = 'sqlite-admission-paired-v1'
 WORKERS = (2, 4)
 CLAIMS = 48
 PAIRS = 16
@@ -28,7 +30,7 @@ def schedule(seed):
             yield pair + 1, workers, first[workers][pair]
 
 
-def measure(seed, *, include_mean=False):
+def measure(seed, *, include_mean=False, versioned=False):
     metrics = (*METRICS, 'mean_ms') if include_mean else METRICS
     for workers in WORKERS:
         for serialized in (False, True):
@@ -43,9 +45,22 @@ def measure(seed, *, include_mean=False):
                 raise RuntimeError('incomplete measured batch')
             stats = summarize(samples, elapsed)
             row[mode] = {key: stats[key] for key in metrics}
+            if versioned:
+                row[mode]['samples'] = stats['samples']
         pairs.append(row)
-    return {'environment': environment(), 'claims_per_run': CLAIMS, 'journal_mode': 'delete',
+    metadata = {'schema_version': 1, 'protocol': PROTOCOL, 'latency_unit': 'ms'} if versioned else {}
+    return {**metadata, 'environment': environment(), 'claims_per_run': CLAIMS, 'journal_mode': 'delete',
             'busy_timeout_ms': 200, 'schedule_seed': seed, 'pairs': pairs}
+
+
+def latency_median(values):
+    """Avoid overflow when the two middle finite values have the same sign."""
+    center = median(values)
+    if isfinite(center):
+        return center
+    ordered = sorted(values)
+    middle = len(ordered) // 2
+    return ordered[middle - 1] / 2 + ordered[middle] / 2
 
 
 def paired_summary(pairs, metric, seed):
@@ -53,12 +68,12 @@ def paired_summary(pairs, metric, seed):
     serialized = [row['serialized'][metric] for row in pairs]
     differences = [b - a for a, b in zip(direct, serialized)]
     rng = random.Random(seed)
-    estimates = sorted(median(rng.choices(differences, k=len(pairs))) for _ in range(DRAWS))
+    estimates = sorted(latency_median(rng.choices(differences, k=len(pairs))) for _ in range(DRAWS))
     # Nearest ranks for 2.5% and 97.5% of 10,000 sorted bootstrap medians.
-    return {'direct_median': median(direct), 'direct_range': [min(direct), max(direct)],
-            'serialized_median': median(serialized),
+    return {'direct_median': latency_median(direct), 'direct_range': [min(direct), max(direct)],
+            'serialized_median': latency_median(serialized),
             'serialized_range': [min(serialized), max(serialized)],
-            'median_paired_difference': median(differences),
+            'median_paired_difference': latency_median(differences),
             'ci95': [estimates[DRAWS // 40 - 1], estimates[DRAWS * 39 // 40 - 1]]}
 
 
@@ -81,10 +96,11 @@ if __name__ == '__main__':
     parser.add_argument('--schedule-seed', type=int, default=4301)
     parser.add_argument('--bootstrap-seed', type=int, default=4302)
     parser.add_argument('--include-mean', action='store_true', help='also save each measured run mean')
+    parser.add_argument('--versioned', action='store_true', help='record schema v1 and observed sample counts')
     args = parser.parse_args()
     if args.replay:
         print(json.dumps(analyze(json.loads(args.replay.read_text())), indent=2))
     else:
-        report = measure(args.schedule_seed, include_mean=args.include_mean)
+        report = measure(args.schedule_seed, include_mean=args.include_mean, versioned=args.versioned)
         report['bootstrap_seed'] = args.bootstrap_seed
         print(json.dumps(report, indent=2))
