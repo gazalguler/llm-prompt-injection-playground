@@ -90,7 +90,7 @@ def validate(report):
     return metrics
 
 
-def read_report(path):
+def parse_report(raw):
     def unique(pairs):
         result = {}
         for key, value in pairs:
@@ -102,9 +102,12 @@ def read_report(path):
     def invalid_constant(token):
         raise ValueError(f'{token}: expected a finite JSON number')
 
+    return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid_constant)
+
+
+def read_report(path):
     try:
-        return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique,
-                          parse_constant=invalid_constant)
+        return parse_report(path.read_text(encoding='utf-8'))
     except (OSError, ValueError, RecursionError) as error:
         raise ValueError(f'{path}: {error}') from error
 

@@ -5,6 +5,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parent
 STAGING_FILES = (
+    "DAY46.md", "day46_manifest.py", "day46_manifest.json", "tests/test_day46_manifest.py",
     "DAY45.md", "day45_validate.py", "tests/test_day45_validate.py",
     "DAY44.md", "day44_compare.py", "day44_pairs.json", "tests/test_day44_compare.py",
     "DAY43.md", "day43_benchmark.py", "day43_pairs.json", "tests/test_day43_benchmark.py",

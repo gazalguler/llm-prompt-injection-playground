@@ -45,3 +45,7 @@ tests/test_day24_*.py text eol=lf
 
 # Self-contained Day 24 frozen publication bytes.
 results/day24-offline-recovery-001/** text eol=lf
+
+# Preserve the exact working-tree bytes recorded in the Day 46 manifest.
+day43_pairs.json text eol=lf
+day44_pairs.json text eol=lf

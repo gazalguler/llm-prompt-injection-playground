@@ -1,0 +1,60 @@
+{
+  "manifest_version": 1,
+  "files": [
+    {
+      "path": "day43_pairs.json",
+      "sha256": "c1d3cf30fc3de511d4a28c962f07f34005033d67506f638d2290cdf025f17fd0",
+      "data_git_revision": "108c1dbe9045b257e8db8bfa385cd60237471640",
+      "metadata": {
+        "environment": {
+          "python": "3.13.18",
+          "sqlite": "3.54.1",
+          "os": "Darwin",
+          "os_version": "27.2.1",
+          "architecture": "arm64",
+          "timing": "time.perf_counter_ns",
+          "warmup": "One discarded fresh batch per case, one operation per worker",
+          "percentile": "Nearest rank, ceil(0.95 * n) in ascending order, one-based"
+        },
+        "claims_per_run": 48,
+        "journal_mode": "delete",
+        "busy_timeout_ms": 200,
+        "schedule_seed": 4301,
+        "bootstrap_seed": 4302,
+        "schema_version": null,
+        "metrics": [
+          "median_ms",
+          "p95_ms"
+        ]
+      }
+    },
+    {
+      "path": "day44_pairs.json",
+      "sha256": "aaff67e3cb56c82f5bf4c0014883a2f95559071c7b4775fad2894b5f7dd7bfde",
+      "data_git_revision": "108c1dbe9045b257e8db8bfa385cd60237471640",
+      "metadata": {
+        "environment": {
+          "python": "3.13.18",
+          "sqlite": "3.54.1",
+          "os": "Darwin",
+          "os_version": "27.2.1",
+          "architecture": "arm64",
+          "timing": "time.perf_counter_ns",
+          "warmup": "One discarded fresh batch per case, one operation per worker",
+          "percentile": "Nearest rank, ceil(0.95 * n) in ascending order, one-based"
+        },
+        "claims_per_run": 48,
+        "journal_mode": "delete",
+        "busy_timeout_ms": 200,
+        "schedule_seed": 4301,
+        "bootstrap_seed": 4302,
+        "schema_version": null,
+        "metrics": [
+          "mean_ms",
+          "median_ms",
+          "p95_ms"
+        ]
+      }
+    }
+  ]
+}

@@ -557,3 +557,11 @@ Validate a saved SQLite admission session with
 `python -B -S day45_validate.py day44_pairs.json`. New captures can record
 observed sample counts for each admission mode with `--versioned`.
 [Record format, historical coverage and verification results](DAY45.md).
+
+## Day 46 — Benchmark provenance and tamper-evident reporting
+
+Run `python -B -S day46_manifest.py verify day46_manifest.json` in a checkout
+with the Day 45 commit available. The manifest records exact file digests,
+measurement settings, reported environments and the Git snapshot containing
+the Day 43 and Day 44 data. New paired sessions can use the same sidecar.
+[Manifest creation, verification and limitations](DAY46.md).
