@@ -9,9 +9,9 @@ import subprocess
 from day45_validate import parse_report, read_report, require_fields, validate
 
 
-def data_path(root, name):
-    if not isinstance(name, str) or not name.endswith('.json'):
-        raise ValueError(f'path: expected a relative .json filename, got {name!r}')
+def data_path(root, name, suffix='.json'):
+    if not isinstance(name, str) or not name.endswith(suffix):
+        raise ValueError(f'path: expected a relative {suffix} filename, got {name!r}')
     path = root
     for part in name.split('/'):
         if (not re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9._-]*', part)

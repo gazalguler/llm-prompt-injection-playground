@@ -565,3 +565,10 @@ with the Day 45 commit available. The manifest records exact file digests,
 measurement settings, reported environments and the Git snapshot containing
 the Day 43 and Day 44 data. New paired sessions can use the same sidecar.
 [Manifest creation, verification and limitations](DAY46.md).
+
+## Day 47 — Evidence chain verification and reproducible research audit
+
+Run `python -B -S day47_audit.py` with Git history available. The audit
+validates the two saved sessions, reproduces the full comparison, and checks
+the published Day 44 measurements and Day 46 digests against their evidence.
+[Audit results, rejected examples and limits](DAY47.md).

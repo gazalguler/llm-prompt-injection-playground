@@ -1,0 +1,185 @@
+{
+  "units": "ms",
+  "between_sessions": [
+    {
+      "workers": 2,
+      "mode": "direct",
+      "metric": "median_ms",
+      "baseline": 0.3061455,
+      "current": 0.3013855,
+      "difference": -0.004760000000000042
+    },
+    {
+      "workers": 2,
+      "mode": "serialized",
+      "metric": "median_ms",
+      "baseline": 0.326125,
+      "current": 0.3210315,
+      "difference": -0.005093499999999973
+    },
+    {
+      "workers": 2,
+      "mode": "direct",
+      "metric": "p95_ms",
+      "baseline": 2.16125,
+      "current": 0.47075,
+      "difference": -1.6905
+    },
+    {
+      "workers": 2,
+      "mode": "serialized",
+      "metric": "p95_ms",
+      "baseline": 1.5803125,
+      "current": 1.5744375000000002,
+      "difference": -0.0058749999999998526
+    },
+    {
+      "workers": 4,
+      "mode": "direct",
+      "metric": "median_ms",
+      "baseline": 0.30665600000000004,
+      "current": 0.31130175,
+      "difference": 0.0046457499999999485
+    },
+    {
+      "workers": 4,
+      "mode": "serialized",
+      "metric": "median_ms",
+      "baseline": 1.40440625,
+      "current": 1.23696875,
+      "difference": -0.16743750000000013
+    },
+    {
+      "workers": 4,
+      "mode": "direct",
+      "metric": "p95_ms",
+      "baseline": 4.4117915,
+      "current": 4.4020835,
+      "difference": -0.009707999999999828
+    },
+    {
+      "workers": 4,
+      "mode": "serialized",
+      "metric": "p95_ms",
+      "baseline": 2.2178545,
+      "current": 2.2027710000000003,
+      "difference": -0.015083499999999805
+    }
+  ],
+  "within_sessions": [
+    {
+      "session": "current",
+      "workers": 2,
+      "metric": "mean_ms",
+      "serialized_minus_direct": 0.08490356249999997,
+      "ci95": [
+        0.0591389166666666,
+        0.11679952083333323
+      ],
+      "direction": "higher"
+    },
+    {
+      "session": "baseline",
+      "workers": 2,
+      "metric": "median_ms",
+      "serialized_minus_direct": 0.017656250000000012,
+      "ci95": [
+        0.00187499999999996,
+        0.02827099999999999
+      ],
+      "direction": "higher"
+    },
+    {
+      "session": "current",
+      "workers": 2,
+      "metric": "median_ms",
+      "serialized_minus_direct": 0.018510249999999978,
+      "ci95": [
+        0.01085449999999999,
+        0.026729000000000003
+      ],
+      "direction": "higher"
+    },
+    {
+      "session": "baseline",
+      "workers": 2,
+      "metric": "p95_ms",
+      "serialized_minus_direct": 1.0349575,
+      "ci95": [
+        -1.034124,
+        1.167333
+      ],
+      "direction": "inconclusive"
+    },
+    {
+      "session": "current",
+      "workers": 2,
+      "metric": "p95_ms",
+      "serialized_minus_direct": 1.101,
+      "ci95": [
+        -0.10383300000000006,
+        1.149625
+      ],
+      "direction": "inconclusive"
+    },
+    {
+      "session": "current",
+      "workers": 4,
+      "metric": "mean_ms",
+      "serialized_minus_direct": 0.04273129166666678,
+      "ci95": [
+        -0.3782348333333334,
+        0.08704774999999998
+      ],
+      "direction": "inconclusive"
+    },
+    {
+      "session": "baseline",
+      "workers": 4,
+      "metric": "median_ms",
+      "serialized_minus_direct": 1.084646,
+      "ci95": [
+        1.0174995,
+        1.1725415
+      ],
+      "direction": "higher"
+    },
+    {
+      "session": "current",
+      "workers": 4,
+      "metric": "median_ms",
+      "serialized_minus_direct": 0.91664575,
+      "ci95": [
+        0.34318750000000003,
+        1.1885415
+      ],
+      "direction": "higher"
+    },
+    {
+      "session": "baseline",
+      "workers": 4,
+      "metric": "p95_ms",
+      "serialized_minus_direct": -2.23225,
+      "ci95": [
+        -7.429418000000001,
+        -2.096918
+      ],
+      "direction": "lower"
+    },
+    {
+      "session": "current",
+      "workers": 4,
+      "metric": "p95_ms",
+      "serialized_minus_direct": -2.181042,
+      "ci95": [
+        -5.3455625,
+        -2.1399169999999996
+      ],
+      "direction": "lower"
+    }
+  ],
+  "between_session_inference": "inconclusive: only one session on each side",
+  "unavailable_between_sessions": [
+    "mean_ms"
+  ]
+}

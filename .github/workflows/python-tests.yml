@@ -34,6 +34,9 @@ jobs:
           python -S day45_validate.py day44_pairs.json
           python -S day46_manifest.py verify day46_manifest.json
 
+      - name: Audit the published benchmark evidence chain
+        run: python -S day47_audit.py
+
       - name: Verify recovery replays
         run: |
           python -S day16_analysis.py --check

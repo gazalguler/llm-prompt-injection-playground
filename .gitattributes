@@ -49,3 +49,6 @@ results/day24-offline-recovery-001/** text eol=lf
 # Preserve the exact working-tree bytes recorded in the Day 46 manifest.
 day43_pairs.json text eol=lf
 day44_pairs.json text eol=lf
+DAY44.md text eol=lf
+DAY46.md text eol=lf
+day46_manifest.json text eol=lf
