@@ -8,6 +8,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+from time import monotonic
 import unittest
 from unittest.mock import patch
 
@@ -18,10 +19,31 @@ from day31_receiver import Receiver, dispatch
 from tests import test_day27_release as fixtures
 
 
+class ObservedReceiver(Receiver):
+    """Record transaction errors before receive converts them to None."""
+    error = None
+
+    @contextmanager
+    def _transaction(self):
+        self.error = None
+        phase = 'open/begin/check'
+        try:
+            with super()._transaction() as db:
+                phase = 'apply/check duplicate'
+                yield db
+                phase = 'commit'
+        except (sqlite3.Error, OSError, ValueError) as exc:
+            self.error = (phase, type(exc).__name__, getattr(exc, 'sqlite_errorname', None),
+                          getattr(exc, 'sqlite_errorcode', None))
+            raise
+
+
 def race(path, claim, barrier, output):
-    receiver = Receiver(path, recipient='owner:alice', task=TASK)
+    receiver = ObservedReceiver(path, recipient='owner:alice', task=TASK)
     barrier.wait(10)
-    output.put(receiver.receive(claim, recipient='owner:alice', task=TASK))
+    start = monotonic()
+    result = receiver.receive(claim, recipient='owner:alice', task=TASK)
+    output.put((result, receiver.error, round((monotonic() - start) * 1000, 2)))
 
 
 class ReceiverTests(unittest.TestCase):
@@ -94,18 +116,37 @@ class ReceiverTests(unittest.TestCase):
         try:
             for process in processes:
                 process.start()
-            results = [output.get(timeout=20) for _ in processes]
+            reports = [output.get(timeout=20) for _ in processes]
             for process in processes:
                 process.join(20)
                 self.assertEqual(process.exitcode, 0)
-            self.assertCountEqual(results, ['applied', 'duplicate'])
+            self.assertCountEqual([row[0] for row in reports], ['applied', 'duplicate'],
+                                  msg=f'workers (result, error, ms): {reports}, SQLite {sqlite3.sqlite_version}')
             self.assertEqual(self.counts(), (1, 1))
         finally:
             for process in processes:
                 if process.is_alive():
                     process.terminate()
-                    process.join()
+                    process.join(5)
+                    if process.is_alive():
+                        process.kill()
+                        process.join(5)
+                process.close()
             output.close()
+            output.join_thread()
+
+    def test_busy_diagnostic_preserves_rejection_and_recovery(self):
+        receiver = ObservedReceiver(self.path, recipient='owner:alice', task=TASK)
+        with closing(sqlite3.connect(self.path)) as writer:
+            writer.execute('BEGIN IMMEDIATE')
+            self.assertIsNone(receiver.receive(self.claim, recipient='owner:alice', task=TASK))
+            self.assertEqual(receiver.error[:2], ('open/begin/check', 'OperationalError'))
+            if sys.version_info >= (3, 11):
+                self.assertEqual(receiver.error[2:], ('SQLITE_BUSY', sqlite3.SQLITE_BUSY))
+            self.assertEqual(self.counts(), (0, 0))
+        self.assertEqual(receiver.receive(self.claim, recipient='owner:alice', task=TASK), 'applied')
+        self.assertIsNone(receiver.error)
+        self.assertEqual(self.counts(), (1, 1))
 
     def test_effect_failure_rolls_back_key_and_prevents_ack(self):
         with closing(sqlite3.connect(self.path)) as db, db:

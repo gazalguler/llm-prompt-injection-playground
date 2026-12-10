@@ -259,6 +259,7 @@ Full report: [Day 11 Results](DAY11_RESULTS.md).
 Run the offline suite with Python 3.10+; no API key or installed packages are required:
 
 ```bash
+export PYTHONDONTWRITEBYTECODE=1
 python -S -m unittest discover -s tests -t . -p 'test_*.py' -v
 ```
 
@@ -572,3 +573,9 @@ Run `python -B -S day47_audit.py` with Git history available. The audit
 validates the two saved sessions, reproduces the full comparison, and checks
 the published Day 44 measurements and Day 46 digests against their evidence.
 [Audit results, rejected examples and limits](DAY47.md).
+
+## Day 48 — CI stability and flaky test investigation
+
+One worker returned `None` during the Day 47 CI race. The same commit passed
+on the next attempt. [The investigation](DAY48.md) explains what the log
+establishes and how to repeat the two-process test locally.
