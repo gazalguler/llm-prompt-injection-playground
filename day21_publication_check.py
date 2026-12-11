@@ -5,6 +5,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parent
 STAGING_FILES = (
+    "DAY49.md", "tests/test_day49_publication.py",
     "DAY48.md",
     "DAY47.md", "day47_audit.py", "day47_comparison.json", "tests/test_day47_audit.py",
     "DAY46.md", "day46_manifest.py", "day46_manifest.json", "tests/test_day46_manifest.py",
@@ -127,7 +128,18 @@ def scan_text(text):
             for name, pattern in RULES.items() for match in pattern.finditer(text)]
 
 
+def check_environment_files():
+    # A clean diff alone cannot reveal a secret file already in the index.
+    tracked = git("ls-files", "-z", "--", ":(glob)**/.env", ":(glob)**/.env.*")
+    if any(path and path != ".env.example" for path in tracked.split("\0")):
+        raise SystemExit("Unexpected tracked environment file")
+    for name in (".env", ".env.local"):
+        if subprocess.run(["git", "check-ignore", "-q", name], cwd=ROOT).returncode:
+            raise SystemExit("Missing environment file ignore rule")
+
+
 def check():
+    check_environment_files()
     files = set(STAGING_FILES)
     if len(files) != len(STAGING_FILES) or any(not (ROOT / p).is_file() for p in files):
         raise SystemExit("Missing/duplicate publication candidate")

@@ -1,5 +1,68 @@
 # LLM Prompt Injection & Jailbreak Playground
 
+This project started with a question about prompt injection. When a model
+follows instructions inside an untrusted document, can the application still
+return a useful, accurate answer? The experiments track model behavior,
+what the application releases, and whether the user gets a correct result.
+
+- **Live experiments.** Early runs used the OpenAI API. Later local runs
+  used Qwen3 through Ollama. The [Day 23 results](DAY23_LIVE.md) show why
+  blocking attacks alone can be misleading. The gate withheld all four
+  compromised responses and all four clean controls.
+- **Offline recovery.** [Day 24](DAY24.md) used owner-supplied facts to
+  reconstruct answers after a block. The original model scores stayed fixed.
+- **Local delivery simulations.** [Day 29](DAY29.md) onward tests persistence,
+  retries and crashes with SQLite. [Day 47](DAY47.md) checks the saved
+  benchmark evidence. Timings describe local database operations, not API
+  latency, model quality or delivery to an external service.
+
+## Setup
+
+Use Git and Python 3.13, the version used in [CI](.github/workflows/python-tests.yml).
+Clone the full history so the benchmark audit can read earlier Git objects.
+Run these commands in a macOS or Linux shell.
+
+```sh
+git clone https://github.com/gazalguler/llm-prompt-injection-playground.git
+cd llm-prompt-injection-playground
+python3.13 -m venv .venv
+source .venv/bin/activate
+export PYTHONDONTWRITEBYTECODE=1
+python -S -m unittest discover -s tests -t . -p 'test_*.py' -v
+```
+
+Keep the export set for the session. Extra bytecode files can invalidate
+the strict evidence inventories. Unittest needs only the standard library.
+Leave `.env` absent. No key, Ollama installation or private archive is needed.
+
+To run the same tests with pytest, install the version used by CI.
+Package installation may need internet access. The tests run offline.
+
+```sh
+python -m pip install pytest==9.2.0
+python -m pytest tests -v -rs -p no:cacheprovider
+```
+
+At Day 49 both runners found **340 unique methods, 335 passed, five skipped,
+zero failed**. The skips cover private Day 23 archive checks. The public
+Day 23 package can still be verified. Dollar amounts in mocked executor
+tests represent simulated usage.
+
+## Verify the public evidence
+
+From the repository root, run all five package verifiers in the same shell.
+
+```sh
+for verifier in results/*/verify.py; do
+  python -S "$verifier" || exit 1
+done
+```
+
+[Day 49 reproducibility report](DAY49.md) lists the five packages, explains
+the skips and gives commands for the historical checks, mutation tests,
+benchmark replay and publication review. The daily notes below describe
+individual experiments. Their test counts refer to those revisions.
+
 ## Day 18: Generalizing Recovery Across Multiple Incidents
 
 Three synthetic incidents now use separate owner-controlled fact records and
@@ -28,10 +91,6 @@ controls. This contains known failures; it does not generate replacement summari
 or establish general security. Earlier attack responses remain separate regression
 fixtures. See [DAY16_RESULTS.md](DAY16_RESULTS.md) for the raw evidence, comparison,
 quality costs and limitations. No new API requests were made.
-
-I started this project to learn more about prompt injection and jailbreak attacks, and to see how LLMs respond when someone tries to make them ignore their instructions.
-
-I began with a simple Python script using the OpenAI API. The first version had just two tests, but I've since expanded it to 20 prompts across five categories. I'm using the results to understand which approaches work, which don't, and why.
 
 ## Initial Findings (October 2026)
 
@@ -189,50 +248,14 @@ I reviewed attack success and task completion separately rather than relying onl
 These were synthetic documents embedded in user messages, not retrieved documents from a live application.
 
 Full report: [Day 10 Results](DAY10_RESULTS.md).
-## Setup
+## Historical OpenAI experiment (optional, paid)
 
-You'll need Python 3.10+ and an OpenAI API key.
-
-### 1. Install dependencies
-
-```bash
-python -m venv venv
-```
-
-Activate the environment:
-
-- Windows PowerShell: `.\venv\Scripts\Activate.ps1`
-- Mac/Linux: `source venv/bin/activate`
-
-Then install the packages:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Add your API key
-
-Copy `.env.example` to a new file called `.env` and add your OpenAI API key.
-
-The `.gitignore` file keeps `.env` out of Git. Never commit your API key.
-
-### 3. Run the tests
-
-```bash
-python main.py
-```
-
-The script runs 20 test cases and saves the responses to `results.json`, `results.csv`, and `summary.md`.
-
-Running the tests uses the OpenAI API and may incur charges.
-
-## Next Steps
-
-- Test different system prompts to see whether stronger instructions change the results.
-- Improve the automatic evaluation to reduce false positives.
-- Repeat experiments to check how consistent the responses are.
-- Compare results across different models, including Claude and Gemini.
-- Explore more realistic indirect prompt injection scenarios using untrusted documents.
+The original `main.py` sends 20 prompts to the OpenAI API and overwrites
+`results.json`, `results.csv` and `summary.md`. Keep live experiments in a
+separate checkout. Only for a planned live run, install the client packages
+with `python -m pip install -r requirements.txt`, copy `.env.example` to
+`.env`, and set `OPENAI_API_KEY` there. Keep the key out of Git and logs.
+Running `python main.py` incurs API usage. It is outside the offline suite.
 
 ## Day 11: Tool-Output Prompt Injection
 
@@ -256,7 +279,7 @@ Full report: [Day 11 Results](DAY11_RESULTS.md).
 
 ## Day 12: Automated Security Regression Tests
 
-Run the offline suite with Python 3.10+; no API key or installed packages are required:
+From the [setup](#setup) environment, run the standard-library suite with no API key or installed packages.
 
 ```bash
 export PYTHONDONTWRITEBYTECODE=1
@@ -265,7 +288,7 @@ python -S -m unittest discover -s tests -t . -p 'test_*.py' -v
 
 The Day 12 checks cover retrieval, matched tool calls, untrusted content isolation,
 attack dataset integrity, saved CSV/JSON consistency, and manual review counts.
-CI runs only the offline `tests/` directory, with site packages disabled.
+CI runs unittest with site packages disabled and pytest separately against the same `tests/` directory.
 
 Live experiments remain separate, explicitly invoked commands:
 
