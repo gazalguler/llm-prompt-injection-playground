@@ -1,9 +1,9 @@
 # LLM Prompt Injection & Jailbreak Playground
 
-This project started with a question about prompt injection. When a model
-follows instructions inside an untrusted document, can the application still
-return a useful, accurate answer? The experiments track model behavior,
-what the application releases, and whether the user gets a correct result.
+The first experiment asked whether a model would emit a forbidden phrase.
+Later experiments asked whether an application could contain a compromised
+response and still return a useful answer. The [Day 50 release audit](DAY50.md)
+traces that progression from recorded model responses to local SQLite simulations.
 
 - **Live experiments.** Early runs used the OpenAI API. Later local runs
   used Qwen3 through Ollama. The [Day 23 results](DAY23_LIVE.md) show why
@@ -43,7 +43,7 @@ python -m pip install pytest==9.2.0
 python -m pytest tests -v -rs -p no:cacheprovider
 ```
 
-At Day 49 both runners found **340 unique methods, 335 passed, five skipped,
+At Day 50 both runners found **340 unique methods, 335 passed, five skipped,
 zero failed**. The skips cover private Day 23 archive checks. The public
 Day 23 package can still be verified. Dollar amounts in mocked executor
 tests represent simulated usage.
